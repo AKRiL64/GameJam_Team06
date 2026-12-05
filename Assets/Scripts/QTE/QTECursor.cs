@@ -44,7 +44,7 @@ public class QTECursor: MonoBehaviour
     {
         cursorObject.transform.rotation = Quaternion.Euler(
             0, 0,
-            angle + RotationDirectionInt * rotationSpeed * Time.deltaTime
+            angle + RotationDirectionInt * rotationSpeed * Time.fixedDeltaTime
         );
     }
     
@@ -69,7 +69,6 @@ public class QTECursor: MonoBehaviour
 
     public void StartMoving()
     {
-        Debug.Log("CURSOR STARTED MOVING");
         canRotate = true;
     }
 }

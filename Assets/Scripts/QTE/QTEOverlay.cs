@@ -7,24 +7,38 @@ public class QTEOverlay : MonoBehaviour
     [SerializeField] private QTEAnticipationBar anticipationBar;
     [SerializeField] private QTECursor cursor;
 
+    [SerializeField] private GameObject pauseText;
+
     private void Start()
+    {
+        ResetState();
+        Pause();
+        anticipationBar.OnAnticipationEmpty += Lose;
+        anticipationBar.OnAnticipationFull += Win;
+    }
+
+    public void ShowMenu()
     {
         ResetState();
         Pause();
     }
 
+    private void HideMenu()
+    {
+        this.gameObject.SetActive(false);
+    }
+
     private void Unpause()
     {
-        Debug.Log("QTE UNPAUSED");
-
         QTEInputListener.Instance.QteUnpause -= Unpause;
         StartQTE();
-        
+        pauseText.SetActive(false);
     }
 
     private void Pause()
     {
         ResetState();
+        pauseText.SetActive(true);
         QTEInputListener.Instance.QteUnpause += Unpause;
     }
     
@@ -32,6 +46,7 @@ public class QTEOverlay : MonoBehaviour
     {
         QTEInputListener.Instance.QteConfirm += OnConfirmAction;
         cursor.StartMoving();
+        anticipationBar.StartAnticipation();
     }
 
     private void EndQTE()
@@ -43,16 +58,37 @@ public class QTEOverlay : MonoBehaviour
     {
         if (circle.AngleWithinBounds(cursor.CurrentRotation))
         {
-            circle.SetNext();
-            cursor.SetNext();
+            anticipationBar.PositiveAnticipation();
         }
+        else
+        {
+            anticipationBar.NegativeAnticipation();
+        }
+        circle.SetNext();
+        cursor.SetNext();
     }
 
     private void ResetState()
     {
-        anticipationBar.SetFill(0.0f);
+        anticipationBar.ResetState();
         circle.ResetState();
         cursor.ResetState();
+    }
+
+    private void Lose()
+    {
+        ResetState();
+        EndQTE();
+        Debug.Log("Lose");
+        HideMenu();
+    }
+
+    private void Win()
+    {
+        ResetState();
+        EndQTE();
+        Debug.Log("Win");
+        HideMenu();
     }
     
 }
