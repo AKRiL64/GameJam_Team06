@@ -33,6 +33,7 @@ public class QTEOverlay : MonoBehaviour
         QTEInputListener.Instance.QteUnpause -= Unpause;
         StartQTE();
         pauseText.SetActive(false);
+        circle.Activate();
     }
 
     private void Pause()
@@ -45,6 +46,7 @@ public class QTEOverlay : MonoBehaviour
     public void StartQTE()
     {
         QTEInputListener.Instance.QteConfirm += OnConfirmAction;
+        circle.NegativeCondition += anticipationBar.NegativeAnticipation;
         cursor.StartMoving();
         anticipationBar.StartAnticipation();
     }
@@ -52,6 +54,7 @@ public class QTEOverlay : MonoBehaviour
     private void EndQTE()
     {
         QTEInputListener.Instance.QteConfirm -= OnConfirmAction;
+        circle.NegativeCondition -= anticipationBar.NegativeAnticipation;
     }
 
     private void OnConfirmAction()

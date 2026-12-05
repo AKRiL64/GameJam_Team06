@@ -4,6 +4,9 @@ using UnityEngine.UI;
 
 public class QTEAnticipationBar: MonoBehaviour
 {
+    private static float fillModifierNum = 0;
+    public static float FillModifier => 1 + fillModifierNum;
+    
     [SerializeField] private Image fillBar;
     [SerializeField] private float positiveAmount = 5f;
     [SerializeField] private float negativeAmount = 5f;
@@ -44,6 +47,7 @@ public class QTEAnticipationBar: MonoBehaviour
     {
         Debug.Log(currentAnticipation);
         fillBar.fillAmount = Math.Clamp(currentAnticipation/maxAnticipation, 0f, 1f);
+        fillModifierNum = fillBar.fillAmount;
         if (currentAnticipation <= 0f)
         {
             OnAnticipationEmpty?.Invoke();

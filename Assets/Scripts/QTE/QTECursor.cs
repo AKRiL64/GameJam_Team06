@@ -11,6 +11,8 @@ public class QTECursor: MonoBehaviour
     [SerializeField] private RotationDirection rotationDirection = RotationDirection.Clockwise;
     [SerializeField] private QTEDirectionRespawnStrategy directionRespawnStrategy = QTEDirectionRespawnStrategy.Constant;
     [SerializeField] private QTESpeedRespawnStrategy speedRespawnStrategy = QTESpeedRespawnStrategy.Constant;
+    [SerializeField] private QTECursorPositionRespawnStrategy  positionRespawnStrategy = QTECursorPositionRespawnStrategy.Constant;
+    [SerializeField] private float speedMofificatorMofifier = 0.7f;
     public RotationDirection RotationDirection => rotationDirection;
     
     [SerializeField] private float minRotationSpeed = 120f;
@@ -54,6 +56,9 @@ public class QTECursor: MonoBehaviour
             directionRespawnStrategy, this);
         float newSpeed = QTECursorRespawnStrategySupplier.GetRespawnSpeed(
             speedRespawnStrategy, this);
+        float newPosition = QTECursorRespawnStrategySupplier.GetRespawnPosition(
+            positionRespawnStrategy, this);
+        SetPosition(newPosition);
         rotationDirection = newDirection;
         rotationSpeed = newSpeed;
     }

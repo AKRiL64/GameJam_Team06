@@ -1,10 +1,13 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class QTECircle : MonoBehaviour
 {
+    public Action NegativeCondition;
+    
     [SerializeField] private Image circleImage;
-    [SerializeField] private Image circleFillImage;
+    [SerializeField] protected Image circleFillImage;
     [SerializeField] private QTEAngleRespawnStrategy angleRespawnStrategy = QTEAngleRespawnStrategy.Random;
     [SerializeField] private QTESizeRespawnStrategy sizeRespawnStrategy = QTESizeRespawnStrategy.Constant;
 
@@ -13,9 +16,16 @@ public class QTECircle : MonoBehaviour
     [SerializeField] private float maxSize = 30f;
     public float MaxSize => maxSize;
     [SerializeField] private float startSize = 20f;
+    public float StartSize => startSize;
 
+    protected float currentPosition;
+    public float CurrentPosition => currentPosition;
     private float currentSize;
     public float CurrentSize => currentSize;
+
+    protected bool isActive = false;
+    
+    
     
     public Vector2 CurrentBounds 
         => new Vector2(circleFillImage.transform.eulerAngles.z,
@@ -29,12 +39,18 @@ public class QTECircle : MonoBehaviour
         ResetState();
     }
     
-    public void SetNext()
+    public virtual void SetNext()
     {
         float newAngle = QTECircleRespawnStrategySupplier.GetRespawnAngle(angleRespawnStrategy, this);
         float newSize = QTECircleRespawnStrategySupplier.GetRespawnSize(sizeRespawnStrategy,this);
         SetCircleSize(newSize);
         SetCirclePosition(newAngle);
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        if (!isActive)
+            return;
     }
     
     public void SetCircleSize(float sizeInDegrees)
@@ -45,8 +61,12 @@ public class QTECircle : MonoBehaviour
 
     public void SetCirclePosition(float positionInDegrees)
     {
-        circleFillImage.transform.rotation = Quaternion.Euler(0, 0,
-            positionInDegrees - GetOffsetInDegrees());
+        currentPosition = Mathf.Repeat(positionInDegrees, 360f);
+
+        circleFillImage.transform.rotation = Quaternion.Euler(
+            0, 0,
+            currentPosition - GetOffsetInDegrees()
+        );
     }
 
     private float GetOffsetInDegrees()
@@ -55,12 +75,17 @@ public class QTECircle : MonoBehaviour
         return sizeOfFill * 360f / 2;
     }
 
-    public void ResetState()
+    public virtual void ResetState()
     {
-        
         SetNext();
         currentSize = startSize;
         SetCircleSize(currentSize);
         SetCirclePosition(0f);
+        isActive = false;
+    }
+
+    public void Activate()
+    {
+        isActive = true;
     }
 }
