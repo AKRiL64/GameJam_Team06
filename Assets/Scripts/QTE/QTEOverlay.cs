@@ -8,9 +8,17 @@ public class QTEOverlay : MonoBehaviour
     [SerializeField] private QTECursor cursor;
 
     [SerializeField] private GameObject pauseText;
+    public QTEReactions reactions;
 
     private void Start()
     {
+        if(reactions == null){
+        reactions =GetComponentInParent<QTEReactions>();}
+
+        if (reactions == null)
+        {
+            Debug.LogError("QTEReactions was not found on overlay", this); //remove later
+        }
         ResetState();
         Pause();
         anticipationBar.OnAnticipationEmpty += Lose;
@@ -41,7 +49,7 @@ public class QTEOverlay : MonoBehaviour
         pauseText.SetActive(true);
         QTEInputListener.Instance.QteUnpause += Unpause;
     }
-    
+
     public void StartQTE()
     {
         QTEInputListener.Instance.QteConfirm += OnConfirmAction;
@@ -58,12 +66,23 @@ public class QTEOverlay : MonoBehaviour
     {
         if (circle.AngleWithinBounds(cursor.CurrentRotation))
         {
+            if (reactions != null)
+            {
+                reactions.ShowHit();
+            }
+
             anticipationBar.PositiveAnticipation();
         }
         else
         {
+            if (reactions != null)
+            {
+                reactions.ShowMiss();
+            }
+
             anticipationBar.NegativeAnticipation();
         }
+
         circle.SetNext();
         cursor.SetNext();
     }
@@ -90,5 +109,4 @@ public class QTEOverlay : MonoBehaviour
         Debug.Log("Win");
         HideMenu();
     }
-    
 }
