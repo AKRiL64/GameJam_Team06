@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class QTEFillBar: MonoBehaviour
+public class QTEAnticipationBar: MonoBehaviour
 {
     [SerializeField] private Image fillBar;
     
@@ -9,4 +9,6 @@ public class QTEFillBar: MonoBehaviour
     {
         fillBar.fillAmount = fillAmount;
     }
+    
+    
 }
