@@ -1,4 +1,5 @@
-﻿using UnityEditor.Search;
+﻿using System;
+using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,7 +20,7 @@ public class QTECursor: MonoBehaviour
     private float rotationSpeed;
     public float RotationSpeed => rotationSpeed;
     
-    private bool canRotate = true;
+    private bool canRotate = false;
 
     public float CurrentRotation => cursorObject.transform.eulerAngles.z;
     
@@ -28,10 +29,7 @@ public class QTECursor: MonoBehaviour
 
     private void Awake()
     {
-        SetNext();
-        rotationSpeed = initialRotationSpeedDegreePerSecond;
-        rotationDirection = RotationDirection.Clockwise;
-        SetPosition(0f);
+        ResetState();
     }
 
     private void FixedUpdate()
@@ -58,5 +56,20 @@ public class QTECursor: MonoBehaviour
             speedRespawnStrategy, this);
         rotationDirection = newDirection;
         rotationSpeed = newSpeed;
+    }
+
+    public void ResetState()
+    {
+        canRotate = false;
+        SetNext();
+        rotationSpeed = initialRotationSpeedDegreePerSecond;
+        rotationDirection = RotationDirection.Clockwise;
+        SetPosition(0f);
+    }
+
+    public void StartMoving()
+    {
+        Debug.Log("CURSOR STARTED MOVING");
+        canRotate = true;
     }
 }

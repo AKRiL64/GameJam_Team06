@@ -26,8 +26,7 @@ public class QTECircle : MonoBehaviour
 
     private void Start()
     {
-        currentSize = startSize;
-        SetNext();
+        ResetState();
     }
     
     public void SetNext()
@@ -54,5 +53,14 @@ public class QTECircle : MonoBehaviour
     {
         float sizeOfFill = circleFillImage.fillAmount;
         return sizeOfFill * 360f / 2;
+    }
+
+    public void ResetState()
+    {
+        
+        SetNext();
+        currentSize = startSize;
+        SetCircleSize(currentSize);
+        SetCirclePosition(0f);
     }
 }

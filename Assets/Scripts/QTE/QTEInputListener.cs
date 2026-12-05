@@ -9,6 +9,7 @@ public class QTEInputListener: MonoBehaviour
     public static QTEInputListener Instance;
     
     public event Action QteConfirm;
+    public event Action QteUnpause;
     
     private void Awake()
     {
@@ -30,6 +31,11 @@ public class QTEInputListener: MonoBehaviour
         if (input.QTE.Confirm.WasPressedThisFrame())
         {
             QteConfirm?.Invoke();
+        }
+
+        if (input.QTE.Confirm.WasPressedThisFrame())
+        {
+            QteUnpause?.Invoke();
         }
     }
 }
