@@ -3,6 +3,8 @@ using UnityEngine;
 public class PlayerInteraction : MonoBehaviour
 {
     private float interactionRadius = 1.5f;
+    private Interactable talkingNpc;
+    private Collider talkingCollider;
     public void InteractWithNearbyObject()
     { 
        Collider[] nearbyColliders = Physics.OverlapSphere(transform.position, interactionRadius);
@@ -10,8 +12,26 @@ public class PlayerInteraction : MonoBehaviour
        {
            Interactable nearbyNpc = nearbyCollider.GetComponentInParent<Interactable>();
            if (nearbyNpc != null) { 
+               talkingNpc = nearbyNpc;
+               talkingCollider = nearbyCollider;
                nearbyNpc.Interact();
                return;
            } }
+    }
+
+    private void Update()
+    {
+        if (talkingNpc == null || talkingCollider == null)
+        {
+            return;
+        }
+        Vector3 closestPoint = talkingCollider.ClosestPoint(transform.position);
+        float distance = Vector3.Distance(transform.position, closestPoint);
+        if (distance > interactionRadius)
+        {
+            talkingNpc.dialoguePanel.SetActive(false);
+            talkingNpc = null;
+            talkingCollider = null;
+        }
     }
 }
