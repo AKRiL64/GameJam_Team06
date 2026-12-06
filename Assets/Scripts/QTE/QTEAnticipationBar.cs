@@ -6,6 +6,7 @@ public class QTEAnticipationBar: MonoBehaviour
 {
     private static float fillModifierNum = 0;
     public static float FillModifier => 1 + fillModifierNum;
+    public static float FillPercentage => fillModifierNum;
     
     [SerializeField] private Image fillBar;
     [SerializeField] private float positiveAmount = 5f;
@@ -83,6 +84,4 @@ public class QTEAnticipationBar: MonoBehaviour
             AnticipationUpdated();
         }
     }
-    
-    
 }

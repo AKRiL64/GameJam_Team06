@@ -88,4 +88,14 @@ public class QTECircle : MonoBehaviour
     {
         isActive = true;
     }
+    
+    public void SetFillColor(Color color)
+    {
+        circleFillImage.color = color;
+    }
+    
+    public void SetBackgroundVisible(bool visible)
+    {
+        circleImage.enabled = visible;
+    }
 }
