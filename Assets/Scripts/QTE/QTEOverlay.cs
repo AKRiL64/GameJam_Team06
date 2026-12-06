@@ -1,3 +1,5 @@
+using System;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +8,16 @@ public class QTEOverlay : MonoBehaviour
     [SerializeField] private QTECircle circle;
     [SerializeField] private QTEAnticipationBar anticipationBar;
     [SerializeField] private QTECursor cursor;
+    [SerializeField] private EventReference winSound;
+    [SerializeField] private EventReference loseSound;
+    [SerializeField] private EventReference correctSound;
+    [SerializeField] private EventReference incorrectSound;
 
     [SerializeField] private GameObject pauseText;
     public QTEReactions reactions;
+
+    public event Action OnLose;
+    public event Action OnWin;
 
     private void Start()
     {
@@ -75,6 +84,7 @@ public class QTEOverlay : MonoBehaviour
             }
 
             anticipationBar.PositiveAnticipation();
+            RuntimeManager.PlayOneShot(correctSound);
         }
         else
         {
@@ -84,6 +94,7 @@ public class QTEOverlay : MonoBehaviour
             }
 
             anticipationBar.NegativeAnticipation();
+            RuntimeManager.PlayOneShot(incorrectSound);
         }
 
         circle.SetNext();
@@ -99,6 +110,8 @@ public class QTEOverlay : MonoBehaviour
 
     private void Lose()
     {
+        RuntimeManager.PlayOneShot(loseSound);
+        OnLose?.Invoke();
         ResetState();
         EndQTE();
         Debug.Log("Lose");
@@ -107,6 +120,8 @@ public class QTEOverlay : MonoBehaviour
 
     private void Win()
     {
+        RuntimeManager.PlayOneShot(winSound);
+        OnWin?.Invoke();
         ResetState();
         EndQTE();
         Debug.Log("Win");

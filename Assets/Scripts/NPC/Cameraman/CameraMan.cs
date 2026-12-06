@@ -1,0 +1,31 @@
+﻿using UnityEngine;
+
+public class CameraMan: Interactable
+{
+    [SerializeField] private DialoguePanel dialoguePanel;
+    [SerializeField] private GameObject visualTurnObject;
+    [SerializeField] private string qteName;
+    public bool isTurnedAround = false;
+
+    public override void Interact()
+    {
+        base.Interact();
+        dialoguePanel.gameObject.SetActive(true);
+        dialoguePanel.qteOverlay = qteName;
+    }
+
+    public void Turn()
+    {
+        Vector3 scale = visualTurnObject.transform.localScale;
+        scale.x *= -1;
+        visualTurnObject.transform.localScale = scale;
+        EnvironmentManager.Instance.AddCameramen();
+    }
+
+    public void Unturn()
+    {
+        Vector3 scale = visualTurnObject.transform.localScale;
+        scale.x *= -1;
+        visualTurnObject.transform.localScale = scale;
+    }
+}

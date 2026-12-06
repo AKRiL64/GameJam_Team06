@@ -21,6 +21,8 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
+        if (EnvironmentManager.Instance.gameState != GameState.Gameplay)
+            return;
         if (talkingNpc == null || talkingCollider == null)
         {
             return;
@@ -29,7 +31,6 @@ public class PlayerInteraction : MonoBehaviour
         float distance = Vector3.Distance(transform.position, closestPoint);
         if (distance > interactionRadius)
         {
-            talkingNpc.dialoguePanel.SetActive(false);
             talkingNpc = null;
             talkingCollider = null;
         }
