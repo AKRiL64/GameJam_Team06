@@ -15,7 +15,8 @@ public class DialoguePanel: MonoBehaviour
 
     public void AssignSelf(CameraMan cameraMan)
     {
-        this.cameraMan = cameraMan;
+        this.cameraMan = cameraMan; 
+        cameraMan.isBusy = true;
         inputActions = new InputSystem_Actions();
         inputActions.Enable();
         inputActions.QTE.Enable();

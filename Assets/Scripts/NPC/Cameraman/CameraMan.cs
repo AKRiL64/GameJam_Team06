@@ -6,10 +6,13 @@ public class CameraMan: Interactable
     [SerializeField] private GameObject visualTurnObject;
     [SerializeField] private string qteName;
     public bool isTurnedAround = false;
+    public bool isBusy = false;
 
     public override void Interact()
     {
         base.Interact();
+        if (isTurnedAround || isBusy)
+            return;
         dialoguePanel.gameObject.SetActive(true);
         dialoguePanel.qteOverlay = qteName;
         dialoguePanel.AssignSelf(this);
