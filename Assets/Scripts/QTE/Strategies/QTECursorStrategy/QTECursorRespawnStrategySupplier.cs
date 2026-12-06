@@ -46,4 +46,19 @@ public static class QTECursorRespawnStrategySupplier
         }
         return RotationDirection.Clockwise;
     }
+
+    public static float GetRespawnPosition(QTECursorPositionRespawnStrategy strategy, QTECursor cursor)
+    {
+        switch (strategy)
+        {
+            case QTECursorPositionRespawnStrategy.Constant:
+                return cursor.CurrentRotation;
+            case QTECursorPositionRespawnStrategy.Opposite:
+                return (cursor.CurrentRotation + 180)%360f;
+            case QTECursorPositionRespawnStrategy.Random:
+                return Random.Range(0, 359);
+            default:
+                return 0f;
+        }
+    }
 }
