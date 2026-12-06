@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2930914119538993733}
   - component: {fileID: 8138464682575256784}
   - component: {fileID: 2919098783806382583}
-  m_Layer: 0
+  - component: {fileID: 6560532435206275445}
+  m_Layer: 6
   m_Name: MaleShadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115,3 +116,16 @@ CapsuleCollider:
   m_Height: 24.000004
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6560532435206275445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2644969125064476973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69b84a344f054e6fa15f58a38dcacdb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shadow
+  sprite: {fileID: 8138464682575256784}

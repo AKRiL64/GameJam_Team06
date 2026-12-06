@@ -6,10 +6,35 @@ public class DialoguePanel: MonoBehaviour
     [SerializeField] private Button addressButton;
     public string qteOverlay;
     [SerializeField] private GameObject overlayParent;
-    [SerializeField] private CameraMan cameraMan;
+    private CameraMan cameraMan;
+    private InputSystem_Actions inputActions;
+    bool shouldBePressed = false;
     
     private QTEOverlay overlayC;
 
+    public void AssignSelf(CameraMan cameraMan)
+    {
+        this.cameraMan = cameraMan;
+        inputActions = new InputSystem_Actions();
+        inputActions.Enable();
+        inputActions.QTE.Enable();
+        shouldBePressed = true;
+        Debug.Log("Assigned Self");
+    }
+
+    public void Update()
+    {
+        if (shouldBePressed)
+        {
+            if (inputActions.QTE.Confirm.WasPressedThisFrame())
+            {
+                Debug.Log("QTE Pressed");
+                AddressButtonAction();
+                shouldBePressed = false;
+            }
+        }
+    }
+    
     private void OnEnable()
     {
         addressButton.onClick.AddListener(AddressButtonAction);
@@ -30,6 +55,7 @@ public class DialoguePanel: MonoBehaviour
         overlayC.gameObject.SetActive(true);
         overlayC.ShowMenu();
         overlayC.OnWin += OnWin;
+        this.gameObject.SetActive(false);
     }
 
     private void OnWin()

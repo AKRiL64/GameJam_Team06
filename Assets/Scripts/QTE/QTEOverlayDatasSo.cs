@@ -9,6 +9,7 @@ public class StringQTEOverlayData
     public GameObject overlay;
 }
 
+[CreateAssetMenu]
 public class QTEOverlayDatasSo: ScriptableObject
 {
     [SerializeField] public List<StringQTEOverlayData> overlays; 
