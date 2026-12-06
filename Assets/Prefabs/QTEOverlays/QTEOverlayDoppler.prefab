@@ -5281,7 +5281,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QTECircleDoppler
   circleImage: {fileID: 5415104474849505945}
-  circleFillImage: {fileID: 4612242143627191333}
+  circleFillImage: {fileID: 0}
   angleRespawnStrategy: 0
   sizeRespawnStrategy: 0
   scaleMultiplier: 1.15
@@ -5457,32 +5457,32 @@ MonoBehaviour:
   cursor: {fileID: 7539515501455154402}
   winSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 46595747
+      Data2: 1181924785
+      Data3: 1619751812
+      Data4: -12876553
+    Path: event:/win
   loseSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -546420512
+      Data2: 1079193352
+      Data3: -1789649006
+      Data4: -424505098
+    Path: event:/lose
   correctSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1327733895
+      Data2: 1289610871
+      Data3: -328952416
+      Data4: -792664960
+    Path: event:/Good
   incorrectSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -46395734
+      Data2: 1078090873
+      Data3: -509763197
+      Data4: -123151084
+    Path: event:/bad
   successParticles:
   - prefab: {fileID: 3785729880775262800, guid: 3ad48c3f585370d4aa4797cc2d1cae38, type: 3}
     spawnPoint: {fileID: 1391735410603674198}
