@@ -6,6 +6,7 @@ public class DialoguePanel: MonoBehaviour
     [SerializeField] private Button addressButton;
     public string qteOverlay;
     [SerializeField] private GameObject overlayParent;
+    [SerializeField] CameraRotation camRot;
     private CameraMan cameraMan;
     private InputSystem_Actions inputActions;
     bool shouldBePressed = false;
@@ -48,16 +49,24 @@ public class DialoguePanel: MonoBehaviour
     private void AddressButtonAction()
     {
         QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).gameObject.SetActive(true);
-        overlayC = QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).GetComponent<QTEOverlay>();
+        overlayC = QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).GetComponentInChildren<QTEOverlay>();
         Debug.Log("QTE Overlay: " + overlayC);
         overlayC.gameObject.SetActive(true);
         overlayC.ShowMenu();
         overlayC.OnWin += OnWin;
+        overlayC.OnLose += OnLose;
+        camRot.Rotate90();
         this.gameObject.SetActive(false);
     }
 
     private void OnWin()
     {
         overlayC.OnWin -= OnWin;
+        camRot.RotateBack();
+    }
+    private void OnLose()
+    {
+        overlayC.OnLose -= OnLose;
+        camRot.RotateBack();
     }
 }
