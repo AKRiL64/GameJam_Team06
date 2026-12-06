@@ -180,7 +180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!199 &941241486
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -5603,9 +5603,25 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1297227844}
+    - target: {fileID: 3476874540722704288, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131997312648943606, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
+      propertyPath: m_Depth
+      value: 3.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131997312648943606, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
+      propertyPath: m_ClearFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 6549026284044892741, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -35.600006
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885851416846599433, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7931336744768710743, guid: 4aa73ae237750f6468fec25b6e7759c4, type: 3}
       propertyPath: m_Name
