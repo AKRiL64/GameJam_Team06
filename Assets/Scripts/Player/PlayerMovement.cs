@@ -14,6 +14,8 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (EnvironmentManager.Instance.gameState != GameState.Gameplay)
+            return;
         Vector2 movement = input.Player.Move.ReadValue<Vector2>();
         Vector3 direction = new Vector3(movement.x, 0f, movement.y);
         if (direction.magnitude > 1f)
