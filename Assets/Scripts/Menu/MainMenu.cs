@@ -5,7 +5,7 @@ using System.Collections;
 public class MainMenu : MonoBehaviour
 {
     public Image blackScreen;
-    public string levelName ="PlayerInteactionTest"; 
+    public string levelName ="MainScene"; 
     public GameObject howToPlayPanel;
     public GameObject creditsPanel;
     public bool startingGame;

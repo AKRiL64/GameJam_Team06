@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class DialoguePanel: MonoBehaviour
@@ -30,6 +31,9 @@ public class DialoguePanel: MonoBehaviour
         {
             if (inputActions.QTE.Confirm.WasPressedThisFrame())
             {
+                EnvironmentManager.Instance.EndMusic();
+                SceneManager.LoadScene("QteTest");
+                
                 Debug.Log("QTE Pressed");
                 AddressButtonAction();
                 shouldBePressed = false;
@@ -63,11 +67,14 @@ public class DialoguePanel: MonoBehaviour
     private void OnWin()
     {
         overlayC.OnWin -= OnWin;
+        cameraMan.isBusy = false;
         camRot.RotateBack();
+        
     }
     private void OnLose()
     {
         overlayC.OnLose -= OnLose;
+        cameraMan.isBusy = false;
         camRot.RotateBack();
     }
 }
