@@ -47,11 +47,8 @@ public class DialoguePanel: MonoBehaviour
 
     private void AddressButtonAction()
     {
-        GameObject obj = Instantiate(
-            QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay),
-            overlayParent.transform
-        );
-        overlayC = obj.GetComponent<QTEOverlay>();
+        QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).gameObject.SetActive(true);
+        overlayC = QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).GetComponent<QTEOverlay>();
         overlayC.gameObject.SetActive(true);
         overlayC.ShowMenu();
         overlayC.OnWin += OnWin;

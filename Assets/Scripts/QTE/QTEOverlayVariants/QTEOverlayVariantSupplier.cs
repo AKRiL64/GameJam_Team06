@@ -1,9 +1,10 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class QTEOverlayVariantSupplier: MonoBehaviour 
 {
-    public QTEOverlayDatasSo data;
+    public List<StringQTEOverlayData> data;
 
     public static QTEOverlayVariantSupplier Instance;
 
@@ -21,6 +22,6 @@ public class QTEOverlayVariantSupplier: MonoBehaviour
     
     public GameObject GetOverlayByName(string searchName)
     {
-        return data.overlays.First(o => o.name == searchName).overlay;
+        return data.First(o => o.name == searchName).overlay;
     }
 }
