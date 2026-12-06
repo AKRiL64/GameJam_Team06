@@ -50,10 +50,10 @@ public class QTECircleGhost : QTECircle
         SetFillAlpha(alpha);
     }
 
-    private void SetFillAlpha(float multiplier)
+    private void SetFillAlpha(float mult)
     {
         Color color = circleFillImage.color;
-        color.a = initialAlpha * multiplier;
+        color.a = initialAlpha * mult;
         circleFillImage.color = color;
     }
 
