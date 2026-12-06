@@ -88,6 +88,7 @@ public class QTEOverlay : MonoBehaviour
 
         circle.SetNext();
         cursor.SetNext();
+        cursor.OnClicked();
     }
 
     private void ResetState()
