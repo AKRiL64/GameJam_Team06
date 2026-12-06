@@ -42,7 +42,7 @@ public class QTECircle : MonoBehaviour
         => (angleInDegrees >= CurrentBounds.x && angleInDegrees <= CurrentBounds.y)
            || ((angleInDegrees + 360) >= CurrentBounds.x && (angleInDegrees + 360) <= CurrentBounds.y);
 
-    private void Awake()
+    protected virtual void Awake()
     {
         originalScale = transform.localScale;
     }
@@ -122,7 +122,7 @@ public class QTECircle : MonoBehaviour
         currentSize = startSize;
         SetCircleSize(currentSize);
         SetCirclePosition(0f);
-        isActive = false;
+        //isActive = false;
     }
 
     public void Activate()

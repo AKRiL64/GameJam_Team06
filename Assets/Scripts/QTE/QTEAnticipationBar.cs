@@ -134,7 +134,7 @@ public class QTEAnticipationBar : MonoBehaviour
     public void ResetState()
     {
         currentAnticipation = startingAnticipation;
-        StopAnticipation();
+        //StopAnticipation();
 
         if (shakeCoroutine != null)
         {

@@ -105,7 +105,7 @@ public class QTECursor : MonoBehaviour
 
     public void ResetState()
     {
-        canRotate = false;
+        //canRotate = false;
         SetNext();
         rotationSpeed = initialRotationSpeedDegreePerSecond;
         rotationDirection = RotationDirection.Clockwise;

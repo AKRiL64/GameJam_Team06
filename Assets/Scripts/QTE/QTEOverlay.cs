@@ -3,6 +3,7 @@ using System.Collections;
 using FMODUnity;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 [System.Serializable]
@@ -24,6 +25,7 @@ public class QTEOverlay : MonoBehaviour
     [SerializeField] private QTECircle circle;
     [SerializeField] private QTEAnticipationBar anticipationBar;
     [SerializeField] private QTECursor cursor;
+    [SerializeField] private UnityEvent winEvent;
 
     [Header("Sounds")]
     [SerializeField] private EventReference winSound;
@@ -435,6 +437,7 @@ public class QTEOverlay : MonoBehaviour
         anticipationBar.ResetState();
         circle.ResetState();
         cursor.ResetState();
+
     }
 
     private void Lose()
@@ -442,9 +445,9 @@ public class QTEOverlay : MonoBehaviour
         RuntimeManager.PlayOneShot(loseSound);
         OnLose?.Invoke();
         ResetState();
-        EndQTE();
+        //EndQTE();
         Debug.Log("Lose");
-        HideMenu();
+        //HideMenu();
     }
 
     private void Win()
@@ -454,6 +457,7 @@ public class QTEOverlay : MonoBehaviour
         ResetState();
         EndQTE();
         Debug.Log("Win");
+        winEvent.Invoke();
         HideMenu();
     }
 }

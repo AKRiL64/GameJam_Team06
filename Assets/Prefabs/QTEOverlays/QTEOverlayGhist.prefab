@@ -10,7 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1491749183477649623, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: m_Name
-      value: QTEOverlayGhost
+      value: QTEOverlayGhist
+      objectReference: {fileID: 0}
+    - target: {fileID: 3181095006290777260, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6270186760459332784, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 7509447221766188820, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: m_Pivot.x
@@ -93,13 +101,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7539515501455154402, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
-      propertyPath: positionRespawnStrategy
-      value: 1
+      propertyPath: directionRespawnStrategy
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797666472638870370, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8634600918122803734, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: circle
       value: 
-      objectReference: {fileID: 1444285918591242560}
+      objectReference: {fileID: 6356184252875399333}
     m_RemovedComponents:
     - {fileID: 3181095006290777260, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
     m_RemovedGameObjects: []
@@ -107,7 +119,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1887192721059001066, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1444285918591242560}
+      addedObject: {fileID: 6356184252875399333}
   m_SourcePrefab: {fileID: 100100000, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
 --- !u!114 &4225498567087168677 stripped
 MonoBehaviour:
@@ -125,7 +137,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1887192721059001066, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
   m_PrefabInstance: {fileID: 8836631216504125568}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1444285918591242560
+--- !u!114 &6356184252875399333
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -141,9 +153,11 @@ MonoBehaviour:
   circleFillImage: {fileID: 9119899708801967082}
   angleRespawnStrategy: 0
   sizeRespawnStrategy: 0
-  minSize: 50
-  maxSize: 50
-  startSize: 50
+  scaleMultiplier: 1.15
+  scaleDuration: 0.15
+  minSize: 55
+  maxSize: 55
+  startSize: 55
   moveSpeed: 90
   moveDirection: 1
   fadeOutDuration: 1

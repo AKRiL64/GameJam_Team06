@@ -5376,13 +5376,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3697092095442917675}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5455,6 +5455,9 @@ MonoBehaviour:
   circle: {fileID: 3181095006290777260}
   anticipationBar: {fileID: 6004614107154443294}
   cursor: {fileID: 7539515501455154402}
+  winEvent:
+    m_PersistentCalls:
+      m_Calls: []
   winSound:
     Guid:
       Data1: 46595747
@@ -5492,7 +5495,15 @@ MonoBehaviour:
   - prefab: {fileID: 3785729880775262800, guid: 6f7a0183247dd8a40b65688a86d72551, type: 3}
     spawnPoint: {fileID: 5669003493505727253}
   comboCounter: {fileID: 6722277693679556349}
-  comboParticles: []
+  comboParticles:
+  - comboSize: 5
+    particles:
+    - prefab: {fileID: 3785729880775262800, guid: 0b5b3d94c8923e6428d7bd8675cdef72, type: 3}
+      spawnPoint: {fileID: 5669003493505727253}
+  - comboSize: 10
+    particles:
+    - prefab: {fileID: 3785729880775262800, guid: 0b5b3d94c8923e6428d7bd8675cdef72, type: 3}
+      spawnPoint: {fileID: 5669003493505727253}
   comboShakeDuration: 0.15
   comboShakeMagnitude: 8
   maxComboScale: 2.5
@@ -6224,13 +6235,13 @@ MonoBehaviour:
   cursorObject: {fileID: 8391288778194561369}
   initialRotationSpeedDegreePerSecond: 180
   rotationDirection: 0
-  directionRespawnStrategy: 2
+  directionRespawnStrategy: 0
   speedRespawnStrategy: 0
   positionRespawnStrategy: 0
   speedMofificatorMofifier: 0.7
   minRotationSpeed: 120
   maxRotationSpeed: 270
-  scaleMultiplier: 1.5
+  scaleMultiplier: 1.1
   scaleDuration: 0.15
 --- !u!1 &8497433438591410805
 GameObject:
