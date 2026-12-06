@@ -12,6 +12,7 @@ public class CameraMan: Interactable
         base.Interact();
         dialoguePanel.gameObject.SetActive(true);
         dialoguePanel.qteOverlay = qteName;
+        dialoguePanel.AssignSelf(this);
     }
 
     public void Turn()
