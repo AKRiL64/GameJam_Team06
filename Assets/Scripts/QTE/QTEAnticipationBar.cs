@@ -45,6 +45,8 @@ public class QTEAnticipationBar : MonoBehaviour
 
         fillBarTransform = fillBar.rectTransform;
         originalPosition = fillBarTransform.localPosition;
+
+        AnticipationUpdated();
     }
 
     public void SetFill(float fillAmount)
@@ -54,7 +56,22 @@ public class QTEAnticipationBar : MonoBehaviour
 
     public void PositiveAnticipation()
     {
-        currentAnticipation += positiveAmount;
+        float comboProgress = 0f;
+
+        if (qteOverlay != null)
+        {
+            comboProgress = Mathf.Clamp01(
+                (float)qteOverlay.CurrentCombo / Mathf.Max(1, comboForMaxSpeed)
+            );
+        }
+
+        float multiplier = Mathf.Lerp(
+            1f,
+            maxComboSpeedMultiplier,
+            comboProgress
+        );
+
+        currentAnticipation += positiveAmount * multiplier;
         AnticipationUpdated();
 
         StartShake(positiveShakeDuration, positiveShakeMagnitude);
@@ -82,8 +99,11 @@ public class QTEAnticipationBar : MonoBehaviour
 
         while (elapsed < duration)
         {
-            Vector2 randomOffset = UnityEngine.Random.insideUnitCircle * magnitude;
-            fillBarTransform.localPosition = originalPosition + (Vector3)randomOffset;
+            Vector2 randomOffset =
+                UnityEngine.Random.insideUnitCircle * magnitude;
+
+            fillBarTransform.localPosition =
+                originalPosition + (Vector3)randomOffset;
 
             elapsed += Time.deltaTime;
             yield return null;
@@ -97,7 +117,12 @@ public class QTEAnticipationBar : MonoBehaviour
     {
         Debug.Log(currentAnticipation);
 
-        fillBar.fillAmount = Mathf.Clamp(currentAnticipation / maxAnticipation, 0f, 1f);
+        fillBar.fillAmount = Mathf.Clamp(
+            currentAnticipation / maxAnticipation,
+            0f,
+            1f
+        );
+
         fillModifierNum = fillBar.fillAmount;
 
         if (currentAnticipation <= 0f)
@@ -138,22 +163,7 @@ public class QTEAnticipationBar : MonoBehaviour
         if (!isActive)
             return;
 
-        float comboProgress = 0f;
-
-        if (qteOverlay != null)
-        {
-            comboProgress = Mathf.Clamp01(
-                (float)qteOverlay.CurrentCombo / Mathf.Max(1, comboForMaxSpeed)
-            );
-        }
-
-        float speedMultiplier = Mathf.Lerp(
-            1f,
-            maxComboSpeedMultiplier,
-            comboProgress
-        );
-
-        currentAnticipation -= decreaseSpeed * speedMultiplier * Time.fixedDeltaTime;
+        currentAnticipation -= decreaseSpeed * Time.fixedDeltaTime;
 
         AnticipationUpdated();
     }

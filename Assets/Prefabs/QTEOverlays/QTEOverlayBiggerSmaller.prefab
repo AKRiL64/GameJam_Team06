@@ -141,6 +141,8 @@ MonoBehaviour:
   circleFillImage: {fileID: 9119899708801967082}
   angleRespawnStrategy: 0
   sizeRespawnStrategy: 0
+  scaleMultiplier: 1.15
+  scaleDuration: 0.15
   minSize: 0
   maxSize: 70
   startSize: 35
