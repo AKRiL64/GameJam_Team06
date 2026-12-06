@@ -14,6 +14,7 @@ public class QTECircleGhost : QTECircle
 
     private void Awake()
     {
+        base.Awake();
         initialAlpha = circleFillImage.color.a;
     }
 

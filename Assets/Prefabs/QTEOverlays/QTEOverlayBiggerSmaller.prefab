@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6270186760459332784, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 7509447221766188820, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -96,6 +100,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7797666472638870370, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 8634600918122803734, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: circle
       value: 
@@ -143,12 +151,12 @@ MonoBehaviour:
   sizeRespawnStrategy: 0
   scaleMultiplier: 1.15
   scaleDuration: 0.15
-  minSize: 0
-  maxSize: 70
-  startSize: 35
+  minSize: 5
+  maxSize: 75
+  startSize: 45
   isGrowing: 1
-  resizeSpeed: 10
-  moveSpeed: 90
+  resizeSpeed: 8
+  moveSpeed: 45
   moveDirection: 1
 --- !u!114 &9119899708801967082 stripped
 MonoBehaviour:
