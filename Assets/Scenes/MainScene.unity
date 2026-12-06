@@ -4230,9 +4230,69 @@ PrefabInstance:
       value: GameDirector
       objectReference: {fileID: 0}
     - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicQte.Path
+      value: event:/QTEmusic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
       propertyPath: ElephantToAppear
       value: 
       objectReference: {fileID: 189301609}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicNormal.Path
+      value: event:/GAMEmusic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicQte.Guid.Data1
+      value: -2109547572
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicQte.Guid.Data2
+      value: 1277693644
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicQte.Guid.Data3
+      value: -585568892
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicQte.Guid.Data4
+      value: -421001281
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicNormal.Guid.Data1
+      value: 17622392
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicNormal.Guid.Data2
+      value: 1141143929
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicNormal.Guid.Data3
+      value: -293106042
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: musicNormal.Guid.Data4
+      value: 1261816209
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: elephantAppearSound.Path
+      value: event:/elephant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: elephantAppearSound.Guid.Data1
+      value: 1855346150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: elephantAppearSound.Guid.Data2
+      value: 1090276080
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: elephantAppearSound.Guid.Data3
+      value: -1497998453
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615068768558753675, guid: edb48f7bf483c6d4bb59e0f14f4b9a28, type: 3}
+      propertyPath: elephantAppearSound.Guid.Data4
+      value: -816230354
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5055,6 +5115,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1522102320492526065, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1522102320492526065, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
+      propertyPath: m_BackGroundColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1522102320492526065, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0.3764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 1522102320492526065, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0.29411766
+      objectReference: {fileID: 0}
+    - target: {fileID: 1522102320492526065, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0.1254902
+      objectReference: {fileID: 0}
     - target: {fileID: 6727861911287378855, guid: 0ccb94419e57e6542816485b6eb97b97, type: 3}
       propertyPath: m_Name
       value: Main Camera

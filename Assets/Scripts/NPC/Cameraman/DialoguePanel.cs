@@ -49,6 +49,7 @@ public class DialoguePanel: MonoBehaviour
     {
         QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).gameObject.SetActive(true);
         overlayC = QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay).GetComponent<QTEOverlay>();
+        Debug.Log("QTE Overlay: " + overlayC);
         overlayC.gameObject.SetActive(true);
         overlayC.ShowMenu();
         overlayC.OnWin += OnWin;
