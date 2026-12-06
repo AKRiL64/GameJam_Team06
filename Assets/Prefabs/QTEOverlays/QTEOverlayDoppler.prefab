@@ -5281,7 +5281,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QTECircleDoppler
   circleImage: {fileID: 5415104474849505945}
-  circleFillImage: {fileID: 0}
+  circleFillImage: {fileID: 4612242143627191333}
   angleRespawnStrategy: 0
   sizeRespawnStrategy: 0
   scaleMultiplier: 1.15
