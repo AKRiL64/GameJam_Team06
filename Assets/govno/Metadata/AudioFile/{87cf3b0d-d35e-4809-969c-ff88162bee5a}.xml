@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{87cf3b0d-d35e-4809-969c-ff88162bee5a}">
+		<property name="assetPath">
+			<value>Music/QTE.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>94.909092970521542</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e268b49e-40bc-4a2d-9195-76f1595bd52e}</destination>
+		</relationship>
+	</object>
+</objects>
