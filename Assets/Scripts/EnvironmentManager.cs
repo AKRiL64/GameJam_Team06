@@ -1,4 +1,5 @@
-﻿using FMODUnity;
+﻿using System.Collections;
+using FMODUnity;
 using UnityEngine;
 
 
@@ -11,6 +12,9 @@ public class EnvironmentManager: MonoBehaviour
     
     [SerializeField] private EventReference musicNormal;
     [SerializeField] private EventReference musicQte;
+    [SerializeField] private EventReference elephantAppearSound;
+
+    [SerializeField] private GameObject ElephantToAppear;
 
     private int countOfTurnedCameramen = 0;
     
@@ -25,9 +29,25 @@ public class EnvironmentManager: MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    private void Start()
+    {
+        StartCoroutine(OnEnterScene());
+    }
     
     public void AddCameramen()
     {
         countOfTurnedCameramen++;
+    }
+
+    private IEnumerator OnEnterScene()
+    {
+        gameState = GameState.Cutscene;
+        yield return new WaitForSeconds(3f);
+        ElephantToAppear.SetActive(true);
+        //RuntimeManager.PlayOneShot(elephantAppearSound);
+        Debug.Log("gameStarted");
+        gameState = GameState.Gameplay;
+        //TODO: Shake screen
     }
 }

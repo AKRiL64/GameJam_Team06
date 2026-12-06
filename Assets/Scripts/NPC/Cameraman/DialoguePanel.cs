@@ -7,6 +7,8 @@ public class DialoguePanel: MonoBehaviour
     public string qteOverlay;
     [SerializeField] private GameObject overlayParent;
     [SerializeField] private CameraMan cameraMan;
+    
+    private QTEOverlay overlayC;
 
     private void OnEnable()
     {
@@ -24,8 +26,14 @@ public class DialoguePanel: MonoBehaviour
             QTEOverlayVariantSupplier.Instance.GetOverlayByName(qteOverlay),
             overlayParent.transform
         );
-        QTEOverlay overlay = obj.GetComponent<QTEOverlay>();
-        overlay.gameObject.SetActive(true);
-        overlay.ShowMenu();
+        overlayC = obj.GetComponent<QTEOverlay>();
+        overlayC.gameObject.SetActive(true);
+        overlayC.ShowMenu();
+        overlayC.OnWin += OnWin;
+    }
+
+    private void OnWin()
+    {
+        overlayC.OnWin -= OnWin;
     }
 }

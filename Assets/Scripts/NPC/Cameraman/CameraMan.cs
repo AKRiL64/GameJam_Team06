@@ -20,6 +20,7 @@ public class CameraMan: Interactable
         scale.x *= -1;
         visualTurnObject.transform.localScale = scale;
         EnvironmentManager.Instance.AddCameramen();
+        wasUsed = true;
     }
 
     public void Unturn()
