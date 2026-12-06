@@ -5338,6 +5338,10 @@ PrefabInstance:
       propertyPath: followSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 824273315243557215, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1055314675644034660, guid: b228f28403c121942a1da7a2fb34285f, type: 3}
       propertyPath: m_Color.b
       value: 0.6132076
@@ -5487,6 +5491,7 @@ GameObject:
   - component: {fileID: 1297227844}
   - component: {fileID: 1297227846}
   - component: {fileID: 1297227845}
+  - component: {fileID: 1297227848}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5612,6 +5617,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1297227848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297227843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6cdabfed6e27674394b82655903b212, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1476968495
 PrefabInstance:
   m_ObjectHideFlags: 0
