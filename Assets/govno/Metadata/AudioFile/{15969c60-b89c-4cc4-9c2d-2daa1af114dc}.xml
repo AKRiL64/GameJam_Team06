@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{15969c60-b89c-4cc4-9c2d-2daa1af114dc}">
+		<property name="assetPath">
+			<value>lose.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>3.5</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e268b49e-40bc-4a2d-9195-76f1595bd52e}</destination>
+		</relationship>
+	</object>
+</objects>
