@@ -22,6 +22,22 @@ public class QTEOverlayVariantSupplier: MonoBehaviour
     
     public GameObject GetOverlayByName(string searchName)
     {
-        return data.First(o => o.name == searchName).overlay;
+        StringQTEOverlayData result = data.FirstOrDefault(
+            o => o.name == searchName
+        );
+
+        if (result == null)
+        {
+            Debug.LogError($"No QTE overlay entry found with name: '{searchName}'");
+            return null;
+        }
+
+        if (result.overlay == null)
+        {
+            Debug.LogError($"QTE overlay '{searchName}' has no prefab assigned in the Inspector!");
+            return null;
+        }
+
+        return result.overlay;
     }
 }

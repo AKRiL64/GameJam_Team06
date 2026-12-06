@@ -45,7 +45,7 @@ public class EnvironmentManager: MonoBehaviour
         gameState = GameState.Cutscene;
         yield return new WaitForSeconds(3f);
         ElephantToAppear.SetActive(true);
-        //RuntimeManager.PlayOneShot(elephantAppearSound);
+        RuntimeManager.PlayOneShot(elephantAppearSound);
         Debug.Log("gameStarted");
         gameState = GameState.Gameplay;
         //TODO: Shake screen
