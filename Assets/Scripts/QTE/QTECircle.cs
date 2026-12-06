@@ -1,15 +1,21 @@
-﻿using System;
+﻿
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class QTECircle : MonoBehaviour
 {
     public Action NegativeCondition;
-    
+
     [SerializeField] private Image circleImage;
     [SerializeField] protected Image circleFillImage;
     [SerializeField] private QTEAngleRespawnStrategy angleRespawnStrategy = QTEAngleRespawnStrategy.Random;
     [SerializeField] private QTESizeRespawnStrategy sizeRespawnStrategy = QTESizeRespawnStrategy.Constant;
+
+    [Header("Scale Animation")]
+    [SerializeField] private float scaleMultiplier = 1.15f;
+    [SerializeField] private float scaleDuration = 0.15f;
 
     [SerializeField] private float minSize = 10f;
     public float MinSize => minSize;
@@ -24,25 +30,60 @@ public class QTECircle : MonoBehaviour
     public float CurrentSize => currentSize;
 
     protected bool isActive = false;
-    
-    
-    
-    public Vector2 CurrentBounds 
+
+    private Vector3 originalScale;
+    private Coroutine scaleCoroutine;
+
+    public Vector2 CurrentBounds
         => new Vector2(circleFillImage.transform.eulerAngles.z,
         circleFillImage.transform.eulerAngles.z + currentSize);
-    public bool AngleWithinBounds(float angleInDegrees) 
-        => (angleInDegrees >= CurrentBounds.x && angleInDegrees <= CurrentBounds.y) 
+
+    public bool AngleWithinBounds(float angleInDegrees)
+        => (angleInDegrees >= CurrentBounds.x && angleInDegrees <= CurrentBounds.y)
            || ((angleInDegrees + 360) >= CurrentBounds.x && (angleInDegrees + 360) <= CurrentBounds.y);
+
+    private void Awake()
+    {
+        originalScale = transform.localScale;
+    }
 
     private void Start()
     {
         ResetState();
     }
-    
+
+    public void PlayScaleAnimation()
+    {
+        if (scaleCoroutine != null)
+            StopCoroutine(scaleCoroutine);
+
+        scaleCoroutine = StartCoroutine(ScaleAnimation());
+    }
+
+    private IEnumerator ScaleAnimation()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < scaleDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / scaleDuration);
+            float scale = Mathf.Lerp(scaleMultiplier, 1f, t);
+
+            transform.localScale = originalScale * scale;
+
+            yield return null;
+        }
+
+        transform.localScale = originalScale;
+        scaleCoroutine = null;
+    }
+
     public virtual void SetNext()
     {
         float newAngle = QTECircleRespawnStrategySupplier.GetRespawnAngle(angleRespawnStrategy, this);
-        float newSize = QTECircleRespawnStrategySupplier.GetRespawnSize(sizeRespawnStrategy,this);
+        float newSize = QTECircleRespawnStrategySupplier.GetRespawnSize(sizeRespawnStrategy, this);
         SetCircleSize(newSize);
         SetCirclePosition(newAngle);
     }
@@ -52,11 +93,11 @@ public class QTECircle : MonoBehaviour
         if (!isActive)
             return;
     }
-    
+
     public void SetCircleSize(float sizeInDegrees)
     {
         currentSize = sizeInDegrees;
-        circleFillImage.fillAmount = currentSize/360f;
+        circleFillImage.fillAmount = currentSize / 360f;
     }
 
     public void SetCirclePosition(float positionInDegrees)
@@ -88,12 +129,12 @@ public class QTECircle : MonoBehaviour
     {
         isActive = true;
     }
-    
+
     public void SetFillColor(Color color)
     {
         circleFillImage.color = color;
     }
-    
+
     public void SetBackgroundVisible(bool visible)
     {
         circleImage.enabled = visible;
